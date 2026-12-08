@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horáculo · No es magia, es Horáculo.</title>
+<meta name="description" content="Horáculo registra el tiempo de tu equipo en un solo lugar y te entrega reportes por persona y proyecto, listos para la quincena y el cliente. Gratis hasta 10 personas.">
+<meta property="og:title" content="Horáculo · No es magia, es Horáculo.">
+<meta property="og:description" content="Registro de horas para equipos en México. Gratis hasta 10 personas, sin tarjeta.">
+<meta property="og:locale" content="es_MX">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://horaculo.mx">
+<meta property="og:image" content="img/isotipo.png">
+<meta name="theme-color" content="#0B0B0F">
+<link rel="icon" type="image/png" href="img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="nav" id="nav">
+  <nav class="nav-bar" aria-label="Principal">
+    <a class="brand" href="#inicio" aria-label="Horáculo, inicio"><span class="iso" aria-hidden="true"></span><span class="brand-name">Horáculo</span></a>
+    <div class="nav-links">
+      <ul>
+        <li><a class="link-u" href="#como">Cómo funciona</a></li>
+        <li><a class="link-u" href="#incluye">Qué incluye</a></li>
+        <li><a class="link-u" href="#precios">Precios</a></li>
+        <li><a class="link-u" href="#preguntas">Preguntas</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="#empezar">Probar gratis</a>
+    </div>
+    <div class="nav-mobile">
+      <a class="btn btn-primary btn-sm" href="#empezar">Probar gratis</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+        <svg width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 1h18M0 6h18M0 11h18" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+  </nav>
+  <ul class="menu" id="menu-movil">
+    <li><a href="#como">Cómo funciona</a></li>
+    <li><a href="#incluye">Qué incluye</a></li>
+    <li><a href="#precios">Precios</a></li>
+    <li><a href="#preguntas">Preguntas</a></li>
+  </ul>
+</header>
+
+<main id="contenido">
+
+<section class="hero bg-dark" id="inicio">
+  <span class="iso hero-iso" aria-hidden="true"></span>
+  <div class="wrap">
+    <h1><span class="w"><span>Pregúntale</span></span> <span class="w"><span>cuántas</span></span> <span class="w"><span>horas</span></span> <span class="w"><span>fueron.</span></span><br><span class="w lav"><span>Ya</span></span> <span class="w lav"><span>lo</span></span> <span class="w lav"><span>sabe.</span></span></h1>
+    <div class="hero-row">
+      <p class="hero-sub" data-reveal>Tu equipo anota su tiempo en un solo lugar. Tú cierras la quincena con números que cuadran, sin perseguir a nadie.</p>
+      <div class="hero-cta" data-reveal>
+        <div class="btns">
+          <a class="btn btn-primary" href="#empezar">Probarlo gratis con mi equipo</a>
+          <a class="btn btn-ghost" href="#como">Ver cómo se ve por dentro</a>
+        </div>
+        <p class="hero-note">Gratis hasta 10 personas. Sin tarjeta.</p>
+      </div>
+    </div>
+
+    <div class="mock hero-mock" data-reveal role="img" aria-label="Ejemplo del tablero de horas de Horáculo: cinco personas, horas por semana de noviembre, con totales que se actualizan.">
+      <div class="mock-head"><span class="mock-title">Tablero de horas</span><span class="pill">Noviembre 2026 · por semana</span></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="scroll-x">
+        <div class="board">
+          <div class="b-row b-head"><div>Persona</div><div>Total</div><div>2–8 nov</div><div>9–15 nov</div><div>16–22 nov</div><div>23–29 nov</div></div>
+          <div id="hero-rows"></div>
+        </div>
+      </div>
+      <div class="feed" id="feed" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#6C3BDB"/><path class="chk" d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg>
+        <span><strong id="feed-who">Mariana Castañeda</strong> registró 30 min en <span id="feed-task">DIS-87</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-niebla">
+  <div class="wrap split">
+    <div class="problem-intro">
+      <h2 data-reveal>Si alguna te suena, no eres tú. Es el método.</h2>
+      <p data-reveal>Perseguir horas es un trabajo que nadie te asignó y que igual haces cada quincena.</p>
+    </div>
+    <ol class="problems">
+      <li data-reveal><span class="when">Lunes, 9:12</span><p>Mandas el correo de siempre: “Oye, ¿me pasas tus horas?”. A las seis de la tarde sigues esperando a tres personas.</p></li>
+      <li data-reveal><span class="when">Escritorio</span><p class="file">horas_nov_FINAL_final2_<span>ahora-sí</span>.xlsx</p></li>
+      <li data-reveal><span class="when">Viernes, 17:40</span><p>Alguien olvidó registrar el martes. Y el miércoles. Ahora lo reconstruye de memoria, con toda la buena fe del mundo.</p></li>
+      <li data-reveal><span class="when">Cierre de quincena</span><p>La diferencia es de seis horas. Nadie sabe de dónde salieron, pero todos tienen una teoría.</p></li>
+      <li data-reveal><span class="when">Correo del cliente</span><p>“¿Nos mandas el detalle de lo que facturaron?”. Tienes tres versiones y ninguna suma lo mismo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section bg-white" id="como">
+  <div class="wrap">
+    <div class="intro-row">
+      <h2 class="h-xl" data-reveal>Sin instalar<br>nada.</h2>
+      <div class="intro-copy" data-reveal>
+        <p>Horáculo funciona desde el navegador. Creas tu cuenta, agregas a tu equipo y empiezan a registrar el mismo día.</p>
+        <p class="muted">No cambias cómo trabaja nadie. Solo le das a cada persona un lugar fijo para anotar su tiempo.</p>
+      </div>
+    </div>
+
+    <div class="how">
+      <div class="panes-wrap">
+        <div class="panes">
+          <div class="pane is-active" data-pane="0">
+            <div class="card">
+              <div class="card-h" style="display:block"><span class="key">NOM-214</span><div style="font-weight:700;font-size:15px;margin-top:4px">Cierre de quincena, 16 al 30 de noviembre</div></div>
+              <div class="form-mock">
+                <div style="display:flex;justify-content:space-between"><span style="font-weight:700;color:#6C3BDB">Registrar tiempo</span><span class="muted">Lun 30 nov</span></div>
+                <div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px"><div class="field on">2h 30m</div><div class="field">Revisión de incidencias con supervisores</div></div>
+                <div class="mini-seg"><span>Facturable</span><span class="on">Interno</span></div>
+                <div class="chips"><span class="chip">Clave de cuenta: ADM-01</span><span class="chip">Categoría: Nómina</span></div>
+                <div class="fake-btn">Guardar</div>
+              </div>
+            </div>
+          </div>
+          <div class="pane" data-pane="1" aria-hidden="true">
+            <div style="width:100%;max-width:480px;display:grid;gap:14px">
+              <div class="card">
+                <div class="card-h"><span style="font-weight:700">Registro de tiempo de NOM-214</span><span class="muted">hoy</span></div>
+                <div class="log-row new"><span><strong>Fernanda Ruiz</strong> · Revisión de incidencias</span><strong>2h 30m</strong></div>
+                <div class="log-row"><span><strong>Daniela Ochoa</strong> · Cuadre de faltas</span><strong>1h 15m</strong></div>
+                <div class="log-row"><span><strong>Fernanda Ruiz</strong> · Captura de horas extra</span><strong>45m</strong></div>
+              </div>
+              <div class="ok-line"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#6C3BDB"/><path d="M5 9.2l2.6 2.6L13 6.4" fill="none" stroke="#FFFFFF" stroke-width="1.8"/></svg>Guardado. Todos ven la misma versión.</div>
+            </div>
+          </div>
+          <div class="pane" data-pane="2" aria-hidden="true">
+            <div class="card" style="max-width:520px">
+              <div class="card-h"><span style="font-weight:700">Quincena 16–30 nov</span><span style="padding:6px 10px;border-radius:6px;border:1px solid rgba(11,11,15,.14);font-weight:600">Bajar CSV</span></div>
+              <div class="q-row q-head"><span>Persona</span><span>Factur.</span><span>Total</span></div>
+              <div class="q-row"><span>Mariana Castañeda</span><span>52h</span><span>78h</span></div>
+              <div class="q-row"><span>Luis Ángel Treviño</span><span>61h 30m</span><span>80h</span></div>
+              <div class="q-row"><span>Fernanda Ruiz</span><span>8h</span><span>74h 30m</span></div>
+              <div class="q-row" style="border-bottom:0"><span>Jorge Ibarra</span><span>47h</span><span>81h</span></div>
+              <div class="q-foot"><span>Actualizado hace 1 min</span><span>Listo para exportar</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="steps">
+        <li class="step is-active" data-step="0">
+          <span class="step-k">Paso 1</span>
+          <h3>Cada quien anota su tiempo en la tarea que está haciendo.</h3>
+          <p>Cuánto tiempo, una nota corta y si se le cobra al cliente o es interno. Si necesitas algo más, como la clave de cuenta, se agrega como dato extra.</p>
+        </li>
+        <li class="step" data-step="1">
+          <span class="step-k">Paso 2</span>
+          <h3>Todo queda en un solo lugar.</h3>
+          <p>Se acabaron los correos con adjuntos y las versiones de Excel. Todos ven el mismo registro, con fecha, tarea y nota.</p>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step-k">Paso 3</span>
+          <h3>Abres el tablero y la quincena ya está ahí.</h3>
+          <p>Por persona o por proyecto, por día, semana o mes. ¿Lo necesitas en Excel? Lo bajas en CSV.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-niebla" id="incluye">
+  <div class="wrap">
+    <h2 class="h-xl bento-title" data-reveal>Seis cosas que vas a notar desde la primera quincena.</h2>
+    <div class="bento">
+
+      <article class="tile t-big" data-reveal>
+        <div class="big-top">
+          <h3>Ve quién trabajó cuánto sin abrir un solo Excel.</h3>
+          <div class="controls">
+            <div class="seg" role="group" aria-label="Periodo" id="seg-view">
+              <button type="button" data-v="dia" aria-pressed="false">Día</button>
+              <button type="button" data-v="semana" aria-pressed="true">Semana</button>
+              <button type="button" data-v="mes" aria-pressed="false">Mes</button>
+            </div>
+            <div class="seg" role="group" aria-label="Agrupar por" id="seg-group">
+              <button type="button" data-v="persona" aria-pressed="true">Persona</button>
+              <button type="button" data-v="proyecto" aria-pressed="false">Proyecto</button>
+            </div>
+          </div>
+        </div>
+        <div class="mini-board"><div class="mini-board-in" id="big-board"></div></div>
+        <p class="note">Cambia el periodo o la agrupación y el tablero se acomoda. Lo que ves es lo que se exporta.</p>
+      </article>
+
+      <article class="tile t-med t-violet" data-reveal>
+        <h3>Lo que se le cobra al cliente y lo interno, separado desde que se anota.</h3>
+        <div class="seg on-violet" role="group" aria-label="Tipo de hora" id="seg-bill">
+          <button type="button" data-v="todo" aria-pressed="true">Todo</button>
+          <button type="button" data-v="fac" aria-pressed="false">Facturable</button>
+          <button type="button" data-v="int" aria-pressed="false">Interno</button>
+        </div>
+        <ul class="bill-list" id="bill-list"></ul>
+        <div class="total" aria-live="polite"><span class="total-l" id="bill-label">Total de la semana</span><span class="total-v num" id="bill-total"></span></div>
+      </article>
+
+      <article class="tile t-med t-dark" data-reveal>
+        <h3>Etiqueta una vez. Suma como tú piensas el reporte.</h3>
+        <div class="tags" role="group" aria-label="Filtrar por etiqueta" id="tags"></div>
+        <div class="total" aria-live="polite"><span class="total-l" id="tag-count"></span><span class="total-v num" id="tag-total"></span></div>
+      </article>
+
+      <article class="tile t-small t-white" data-reveal>
+        <h3>Una sola versión para todos.</h3>
+        <div class="twin"><div>Lo que ves tú<b class="num" data-sync>7h 30m</b></div><div>Lo que ve Nóminas<b class="num" data-sync>7h 30m</b></div></div>
+        <button type="button" class="small-btn sb-line" id="add-sync">Registrar 30 min más</button>
+        <p>Alguien registra y los dos lo ven igual. No hay copia que se quede atrás.</p>
+      </article>
+
+      <article class="tile t-small t-deep" data-reveal>
+        <h3>¿Lo necesitas en Excel? Bájalo en CSV.</h3>
+        <button type="button" class="small-btn sb-white" id="csv-btn"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v9M3 6l4 4 4-4M1 13h12" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Bajar noviembre.csv</span></button>
+        <p id="csv-note" aria-live="polite">Un archivo que Excel abre tal cual. Mismo periodo que estás viendo.</p>
+      </article>
+
+      <article class="tile t-small t-line" data-reveal>
+        <h3>Datos extra: los que tu empresa pida.</h3>
+        <div class="field-chips" id="field-chips" aria-live="polite"></div>
+        <button type="button" class="small-btn sb-dark" id="field-btn"></button>
+        <p>Para que el reporte salga exactamente como te lo piden.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-dark">
+  <div class="wrap">
+    <div class="perm-top">
+      <h2 data-reveal>Cada quien ve lo que le toca.</h2>
+      <p data-reveal>Ponte en el lugar de otra persona de tu equipo y mira qué le aparece en pantalla.</p>
+    </div>
+    <div class="roles" role="tablist" aria-label="Ver como">
+      <button type="button" class="role" role="tab" id="tab-dir" data-role="dir" aria-selected="true" aria-controls="perm-panel">Dirección</button>
+      <button type="button" class="role" role="tab" id="tab-nom" data-role="nom" aria-selected="false" aria-controls="perm-panel" tabindex="-1">Nóminas</button>
+      <button type="button" class="role" role="tab" id="tab-col" data-role="col" aria-selected="false" aria-controls="perm-panel" tabindex="-1">Colaborador</button>
+    </div>
+    <div class="perm-body" role="tabpanel" id="perm-panel" aria-labelledby="tab-dir">
+      <div class="mock perm-board">
+        <div class="perm-head"><strong>Horas de noviembre</strong><span class="muted">Viendo como: <strong id="role-name">Dirección</strong></span></div>
+        <div id="perm-rows"></div>
+        <div class="perm-foot" id="role-foot"></div>
+      </div>
+      <div class="perm-side">
+        <p class="perm-desc" id="role-desc" aria-live="polite"></p>
+        <ul class="caps" id="caps"></ul>
+        <p class="small-note">Es un ejemplo de configuración. Tú decides qué puede ver y hacer cada quien.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-niebla story">
+  <div class="wrap">
+    <div class="story-top">
+      <h2 class="h-xl" data-reveal>La misma quincena, con Horáculo.</h2>
+      <p data-reveal>Mismo equipo, mismos pendientes. Lo que cambia es cuánto tiempo pasas persiguiendo horas.</p>
+    </div>
+    <ol class="chapters">
+      <li data-reveal><span class="ch-when">Lunes, 9:12</span><p class="ch-now">No mandas ningún correo. Las horas de la semana pasada ya están en el tablero.</p><p class="ch-before"><span>Antes:</span> <s>el correo de “¿me pasas tus horas?”</s></p></li>
+      <li data-reveal><span class="ch-when">Miércoles, 13:00</span><p class="ch-now">Ves quién lleva dos días sin registrar y le avisas mientras todavía se acuerda.</p><p class="ch-before"><span>Antes:</span> <s>enterarte el día del cierre</s></p></li>
+      <li data-reveal><span class="ch-when">Viernes, 17:40</span><p class="ch-now">El cliente pide el detalle. Filtras lo facturable, bajas el CSV y contestas antes de irte.</p><p class="ch-before"><span>Antes:</span> <s>tres versiones del Excel</s></p></li>
+      <li data-reveal><span class="ch-when">Cierre de quincena</span><p class="ch-now">Los números cuadran a la primera. Si alguien pregunta por una hora extra, ahí está la tarea, la fecha y la nota.</p><p class="ch-before"><span>Antes:</span> <s>seis horas que nadie sabe explicar</s></p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section bg-white" id="precios">
+  <div class="wrap">
+    <div class="price-top">
+      <h2 class="h-xl" data-reveal>Empieza sin pagar. Crece cuando lo necesites.</h2>
+      <p data-reveal>Precios de referencia en pesos mexicanos, sujetos a confirmación.</p>
+    </div>
+    <div class="plans">
+      <div class="plan" data-reveal>
+        <h3>Gratis</h3>
+        <div class="price"><span class="amt">$0</span><span class="per">hasta 10 personas</span></div>
+        <p>Para equipos chicos que quieren dejar el Excel esta misma quincena.</p>
+        <ul><li>Registro de horas en cada tarea</li><li>Tablero por día, semana o mes</li><li>Bajar en CSV</li></ul>
+        <a class="btn btn-outline" href="#empezar">Empezar gratis</a>
+      </div>
+      <div class="plan plan-featured" data-reveal>
+        <div class="plan-head"><h3>Equipo</h3><span>Recomendado desde 11 personas</span></div>
+        <div class="price"><span class="amt">$79</span><span class="per">MXN por persona al mes</span></div>
+        <p>Para cuando ya importa quién ve qué y los reportes van al cliente.</p>
+        <ul><li>Todo lo del plan Gratis</li><li>Permisos por persona y por rol</li><li>Etiquetas y datos extra para filtrar</li><li>Facturable e interno por separado</li></ul>
+        <a class="btn btn-primary" href="#empezar">Probarlo gratis con mi equipo</a>
+      </div>
+      <div class="plan" data-reveal>
+        <h3>Empresarial</h3>
+        <div class="price"><span class="amt word">A la medida</span></div>
+        <p>Para organizaciones grandes o con varias áreas que necesitan acompañamiento cercano.</p>
+        <a class="btn btn-outline" href="#empezar">Hablar con una persona</a>
+      </div>
+    </div>
+
+    <div class="calc" data-reveal>
+      <div class="calc-in">
+        <label for="personas">¿Cuántas personas registran horas?</label>
+        <div class="calc-row">
+          <input id="personas" type="range" min="1" max="150" step="1" value="25" aria-valuetext="25 personas">
+          <output for="personas" class="num" id="personas-out">25</output>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <div class="calc-l">Costo estimado al mes</div>
+        <div class="calc-v num" id="price-v">$1,975</div>
+        <div class="calc-n" id="price-n">Plan Equipo, 25 × $79 MXN.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-niebla">
+  <div class="wrap">
+    <h2 class="h-xl" style="margin-bottom:clamp(32px,5vw,56px)" data-reveal>Para quién es.</h2>
+    <div>
+      <div class="who" data-reveal><h3>Recursos humanos</h3><p>Dejas de ser quien pide las horas por correo. Ves quién no ha registrado antes de que sea tarde, y nadie siente que lo vigilan: cada quien ve solo lo suyo.</p></div>
+      <div class="who" data-reveal><h3>Nóminas</h3><p>Cierras la quincena con un archivo que ya cuadra. Si una hora extra se discute, está la tarea, la fecha y la nota de quien la registró.</p></div>
+      <div class="who" data-reveal><h3>Dirección de una pyme</h3><p>Sabes cuánto tiempo se fue a cada cliente y cuánto a la operación interna. Con eso cobras lo justo y llegas a la junta del lunes con números, no con impresiones.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" id="preguntas">
+  <div class="wrap split" style="align-items:flex-start">
+    <div class="faq-intro">
+      <h2 class="h-xl" data-reveal>Lo que nos preguntan.</h2>
+      <p data-reveal>¿Tienes otra? <a href="#empezar">Escríbenos y te contesta una persona</a>.</p>
+    </div>
+    <div class="faq" id="faq">
+      <div class="faq-item is-open"><h3><button class="faq-btn" type="button" aria-expanded="true" aria-controls="faq-0" id="faq-b0"><span>¿Necesito saber de sistemas?</span><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></span></button></h3><div class="faq-panel" id="faq-0" role="region" aria-labelledby="faq-b0"><div><p>No. Si sabes usar un correo, sabes usar Horáculo. Tu equipo anota el tiempo en una casilla dentro de la tarea y tú consultas un tablero que se lee como una hoja de cálculo.</p></div></div></div>
+      <div class="faq-item"><h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-b1"><span>¿Tengo que instalar algo?</span><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></span></button></h3><div class="faq-panel" id="faq-1" role="region" aria-labelledby="faq-b1"><div><p>No. Horáculo funciona desde el navegador. Creas tu cuenta, agregas a tu equipo y empiezan a registrar el mismo día.</p></div></div></div>
+      <div class="faq-item"><h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-b2"><span>¿Qué pasa con mis datos?</span><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></span></button></h3><div class="faq-panel" id="faq-2" role="region" aria-labelledby="faq-b2"><div><p>Son tuyos. Solo los ve quien tú autorices y los puedes bajar en CSV cuando quieras.</p></div></div></div>
+      <div class="faq-item"><h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-b3"><span>¿Puedo pasar las horas a Excel?</span><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></span></button></h3><div class="faq-panel" id="faq-3" role="region" aria-labelledby="faq-b3"><div><p>Sí. Desde el tablero bajas un archivo CSV que Excel abre sin problema, con el mismo periodo y agrupación que estás viendo.</p></div></div></div>
+      <div class="faq-item"><h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-b4"><span>¿Quién me ayuda a empezar?</span><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></span></button></h3><div class="faq-panel" id="faq-4" role="region" aria-labelledby="faq-b4"><div><p>Una persona de nuestro equipo. Nos escribes y te acompañamos a dar de alta a tu gente y a decidir quién ve qué.</p></div></div></div>
+      <div class="faq-item"><h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-b5"><span>¿Cuánto tardo en empezar?</span><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></span></button></h3><div class="faq-panel" id="faq-5" role="region" aria-labelledby="faq-b5"><div><p>Puedes registrar la primera hora el mismo día que creas tu cuenta. Lo que más tiempo toma es decidir quién ve qué, y eso también se puede ajustar después.</p></div></div></div>
+      <div class="faq-item"><h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-b6"><span>¿Mi equipo va a tener que aprender algo nuevo?</span><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></span></button></h3><div class="faq-panel" id="faq-6" role="region" aria-labelledby="faq-b6"><div><p>Muy poco. Lo único nuevo es anotar cuánto tiempo le dedicaron a cada tarea, siempre en el mismo lugar.</p></div></div></div>
+      <div class="faq-item"><h3><button class="faq-btn" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-b7"><span>¿Es gratis de verdad?</span><span class="plus" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0v10M0 5h10" stroke="currentColor" stroke-width="1.6"/></svg></span></button></h3><div class="faq-panel" id="faq-7" role="region" aria-labelledby="faq-b7"><div><p>Sí, para equipos de hasta 10 personas, y no te pedimos tarjeta. Si tu equipo crece y necesitas permisos o reportes avanzados, pasas al plan Equipo.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-violet closing" id="empezar">
+  <span class="iso closing-iso" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 data-reveal>No es magia, es Horáculo.</h2>
+    <div class="form-card" data-reveal>
+      <form class="form" id="form" novalidate>
+        <p class="form-t">Pruébalo gratis con tu equipo.</p>
+        <div class="fg">
+          <label for="f-nombre">Tu nombre</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" aria-describedby="e-nombre">
+          <span class="err" id="e-nombre"></span>
+        </div>
+        <div class="fg">
+          <label for="f-correo">Correo de trabajo</label>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" placeholder="tu@empresa.mx" aria-describedby="e-correo">
+          <span class="err" id="e-correo"></span>
+        </div>
+        <button class="btn btn-dark" type="submit" id="f-submit">Probarlo gratis con mi equipo</button>
+        <p class="form-note">Sin tarjeta. Gratis hasta 10 personas.</p>
+      </form>
+      <div class="success" id="success" role="status" hidden>
+        <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#6C3BDB"/><path d="M14 24.5l7 7L34 18" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg>
+        <p class="success-t">Listo, <span id="s-name"></span>.</p>
+        <p>Te escribimos a <strong id="s-mail"></strong> con los pasos para empezar. Si te atoras, contesta ese mismo correo y te ayuda una persona.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand"><span class="iso" aria-hidden="true"></span><span class="brand-name">Horáculo</span></span>
+        <span>Un producto de <a class="plain" href="https://movonte.com" target="_blank" rel="noopener">movonte.com</a></span>
+      </div>
+      <nav aria-label="Pie de página">
+        <a href="mailto:hola@horaculo.mx">hola@horaculo.mx</a>
+        <a href="#">Aviso de privacidad</a>
+        <a href="#">Términos</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Horáculo · horaculo.mx</span>
+      <a class="link-u" href="https://movonte.com" target="_blank" rel="noopener">Explora otras soluciones en movonte.com</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js" defer></script>
+</body>
+</html>
